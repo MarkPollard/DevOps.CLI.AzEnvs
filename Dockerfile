@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/azure-cli:2.71.0
+FROM mcr.microsoft.com/azure-cli:2.84.0
 
 RUN az aks install-cli && \
     tdnf -y install helm && \
