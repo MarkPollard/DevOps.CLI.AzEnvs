@@ -18,7 +18,7 @@ services:
     volumes:
       - $USERPROFILE/.azure-dev:/config/.azure
       - devops-cli-azenvs-dev-home-data:/root
-      - $KUBECONFIG-dev:/config/.kube/config
+      - ${KUBECONFIG:?Set KUBECONFIG to the host kubeconfig path}-dev:/config/.kube
     ports:
       - 8782:8686
     container_name: devops-cli-azenvs-dev
@@ -39,7 +39,7 @@ services:
     volumes:
       - $USERPROFILE/.azure-prod:/config/.azure
       - devops-cli-azenvs-prod-home-data:/root
-      - $KUBECONFIG-prod:/config/.kube/config
+      - ${KUBECONFIG:?Set KUBECONFIG to the host kubeconfig path}-prod:/config/.kube
     ports:
       - 8783:8686
     container_name: devops-cli-azenvs-prod
