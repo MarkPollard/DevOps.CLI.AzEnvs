@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-  "version": 2,
+  "version": 4,
   "final_space": true,
   "console_title_template": "{{ .Folder }}",
   "blocks": [
@@ -20,24 +20,39 @@
           "type": "root",
           "style": "powerline",
           "powerline_symbol": "\ue0b0",
-          "foreground": "p:white",
+          "foreground": "p:black",
           "background": "p:lightorange",
           "template": "\uf0e7 "
         },
         {
-          "type": "session",
+          "type": "shell",
           "style": "powerline",
           "powerline_symbol": "\ue0b0",
           "foreground": "p:black",
           "background": "p:lightorange",
-          "template": "{{ if .SSHSession }}\ueba9 {{ end }}{{ .UserName }} ",
+          "options": {
+            "mapped_shell_names": {
+              "pwsh": "PS"
+            }
+          },
+          "template": "{{ .Name }} "
+        },
+        {
+          "type": "session",
+          "style": "{{ if or (.Segments.Contains \"Az\") (.Segments.Contains \"Kubectl\") }}powerline{{ else }}diamond{{ end }}",
+          "trailing_diamond": "\ue0b4",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "p:black",
+          "background": "p:lightorange",
+          "template": "{{ if .SSHSession }}\ueba9 {{ .HostName }} {{ end }}{{ .UserName }} ",
           "properties": {
             "display_default": false
           }
         },
         {
           "type": "az",
-          "style": "powerline",
+          "style": "{{ if .Segments.Contains \"Kubectl\" }}powerline{{ else }}diamond{{ end }}",
+          "trailing_diamond": "\ue0b4",
           "powerline_symbol": "\ue0b0",
           "foreground": "p:black",
           "background": "#9ec3f0",
@@ -74,9 +89,12 @@
           "trailing_diamond": "\ue0b0</>",
           "foreground": "p:white",
           "background": "p:orange",
-          "template": " \uea83 {{ path .Path .Location }} ",
+          "template": "{{ if and (eq .Env.TERM \"kmscon\") (eq .Env.XDG_VTNR \"1\") }}\u00a0{{ else }} {{ end }}\uea83 {{ path .Path .Location }} ",
           "properties": {
-            "style": "folder"
+            "style": "fish",
+            "display_root": true,
+            "full_length_dirs": 3,
+            "dir_length" : 4
           }
         },
         {
@@ -85,6 +103,11 @@
           "powerline_symbol": "\ue0b0",
           "foreground": "p:white",
           "background": "p:darkgreen",
+          "options": {
+            "display_mode": "files",
+            "fetch_context": false,
+            "extensions": ["Dockerfile"]
+          },
           "template": "  "
         },
         {
@@ -218,7 +241,7 @@
   "transient_prompt": {
     "foreground": "p:black",
     "background": "transparent",
-    "template": "<p:lightorange,transparent>\ue0b6</><,p:lightorange> {{ .Folder }} </><p:lightorange,transparent>\ue0b0</> "
+    "template": "<p:grey,transparent>\ue0b6</><,p:grey>{{ if and (eq .Env.TERM \"kmscon\") (eq .Env.XDG_VTNR \"1\") }}\u00a0{{ else }} {{ end }}{{ .Folder }} </><#A8A9AE,transparent>\ue0b0</> "
   },
   "secondary_prompt": {
     "foreground": "p:blue",
@@ -234,6 +257,7 @@
     "red": "#D81E5B",
     "white": "#E0DEF4",
     "lightorange": "#F3AE35",
-    "yellow": "#EBCC34"
+    "yellow": "#EBCC34",
+    "grey": "#A8A9AE"
   }
 }
